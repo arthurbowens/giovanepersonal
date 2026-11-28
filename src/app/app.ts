@@ -1,13 +1,14 @@
 import { Component, signal } from '@angular/core';
+import { Assistant } from './assistant/assistant';
 import { CONTATO, DORES, DUVIDAS, PASSOS, PROGRAMAS, Programa } from './content';
 import { Icon } from './icon';
+import { whatsappLink } from './whatsapp';
 
 @Component({
   selector: 'app-root',
-  imports: [Icon],
+  imports: [Assistant, Icon],
   templateUrl: './app.html',
   host: {
-    '(window:scroll)': 'onScroll()',
     '(document:keydown.escape)': 'closeMenu()',
   },
 })
@@ -27,9 +28,8 @@ export class App {
   ];
 
   protected readonly menuOpen = signal(false);
-  protected readonly showStickyCta = signal(false);
 
-  protected readonly whatsappUrl = this.whatsapp(
+  protected readonly whatsappUrl = whatsappLink(
     'Olá, Giovane! Vim pelo site e quero saber qual programa é ideal para mim.',
   );
 
@@ -41,22 +41,12 @@ export class App {
     this.menuOpen.set(false);
   }
 
-  protected onScroll(): void {
-    this.showStickyCta.set(window.scrollY > 600);
-  }
-
   /** Checkout do programa; sem ele, WhatsApp; sem ambos, volta para a seção de programas. */
   protected buyUrl(programa: Programa): string {
     return (
       programa.checkoutUrl ||
-      this.whatsapp(`Olá, Giovane! Quero entrar no programa ${programa.nome}.`) ||
+      whatsappLink(`Olá, Giovane! Quero entrar no programa ${programa.nome}.`) ||
       '#programas'
     );
-  }
-
-  private whatsapp(mensagem: string): string {
-    return CONTATO.whatsapp
-      ? `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(mensagem)}`
-      : '';
   }
 }

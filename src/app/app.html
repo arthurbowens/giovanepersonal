@@ -310,7 +310,7 @@
   </section>
 </main>
 
-<footer class="border-t border-white/10 py-10 pb-28 text-sm text-mute lg:pb-10">
+<footer class="border-t border-white/10 py-10 pb-28 text-sm text-mute">
   <div class="wrap space-y-4 text-center">
     <p class="display text-2xl text-white">Giovane <span class="text-lime">Resende</span></p>
     <p>Evolução Academia · São Pedro da União, MG</p>
@@ -329,14 +329,4 @@
   </div>
 </footer>
 
-<!-- CTA fixo no celular -->
-@if (showStickyCta() && !menuOpen()) {
-  <div class="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-white/10 bg-ink/95 p-3 backdrop-blur lg:hidden">
-    <a href="#programas" class="btn btn-lime flex-1">Quero começar</a>
-    @if (whatsappUrl) {
-      <a [href]="whatsappUrl" target="_blank" rel="noopener" class="btn btn-ghost" aria-label="Falar no WhatsApp">
-        <app-icon name="chat" class="size-6" />
-      </a>
-    }
-  </div>
-}
+<app-assistant [class.hidden]="menuOpen()" />

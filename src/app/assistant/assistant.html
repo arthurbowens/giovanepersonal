@@ -1,0 +1,103 @@
+<button
+  type="button"
+  class="fab fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-full border border-lime/50 bg-ink py-2 pr-5 pl-2 shadow-[0_10px_30px_-8px] shadow-lime/50 transition hover:border-lime"
+  aria-haspopup="dialog"
+  aria-label="Fale conosco: abrir o assistente"
+  (click)="abrir()"
+>
+  <span class="relative">
+    <img src="images/giovane-retrato.jpg" alt="" width="44" height="44" class="size-11 rounded-full object-cover object-top" />
+    <span class="absolute right-0 bottom-0 size-3 rounded-full border-2 border-ink bg-lime"></span>
+  </span>
+  <span class="display text-lg">Fale conosco</span>
+</button>
+
+<dialog
+  #dialog
+  class="m-0 mt-auto h-[85dvh] max-h-none w-full max-w-none overflow-hidden rounded-t-2xl border border-lime/30 bg-coal text-white backdrop:bg-black/75 sm:m-auto sm:h-[min(40rem,90dvh)] sm:w-[26rem] sm:rounded-2xl"
+  aria-labelledby="assistente-titulo"
+  (close)="aoFechar()"
+>
+  @if (aberto()) {
+    <div class="flex h-full flex-col">
+      <div class="flex items-center gap-3 border-b border-white/10 p-4">
+        <img src="images/giovane-retrato.jpg" alt="" width="44" height="44" class="size-11 rounded-full object-cover object-top" />
+        <div class="min-w-0 flex-1">
+          <h2 id="assistente-titulo" class="display text-xl leading-none">Assistente <span class="text-lime">Giovane</span></h2>
+          <p class="text-xs text-mute">Atendimento automático</p>
+        </div>
+        <button type="button" class="grid size-10 place-items-center rounded-lg border border-white/15" aria-label="Fechar assistente" (click)="fechar()">
+          <app-icon name="close" class="size-5" />
+        </button>
+      </div>
+
+      <div #feed class="flex-1 space-y-3 overflow-y-auto overscroll-contain p-4" role="log" aria-live="polite">
+        @for (mensagem of mensagens(); track $index) {
+          <p
+            class="w-fit max-w-[85%] rounded-2xl px-4 py-2.5 text-sm break-words"
+            [class]="mensagem.de === 'bot' ? 'rounded-bl-sm bg-white/10' : 'ml-auto rounded-br-sm bg-lime font-medium text-ink'"
+          >
+            {{ mensagem.texto }}
+          </p>
+        }
+      </div>
+
+      <div class="border-t border-white/10 p-4">
+        @if (fim()) {
+          <div class="flex flex-col gap-2">
+            @if (whatsappUrl()) {
+              <a [href]="whatsappUrl()" target="_blank" rel="noopener" class="btn btn-lime">
+                <app-icon name="chat" class="size-5" /> Enviar no WhatsApp
+              </a>
+            }
+            @if (indicacao().programaId; as id) {
+              <a [href]="'#' + id" class="btn" [class]="whatsappUrl() ? 'btn-ghost' : 'btn-lime'" (click)="fechar()">
+                Ver o programa <app-icon name="arrow" class="size-5" />
+              </a>
+            }
+            <button type="button" class="py-1 text-sm text-mute underline" (click)="reiniciar()">Recomeçar</button>
+          </div>
+        } @else {
+          @if (pergunta().opcoes; as opcoes) {
+            @if (!digitando()) {
+              <div class="flex flex-wrap gap-2">
+                @for (opcao of opcoes; track opcao) {
+                  <button
+                    type="button"
+                    class="opcao rounded-full border border-lime/40 px-4 py-2 text-left text-sm transition hover:bg-lime hover:text-ink"
+                    (click)="escolher(opcao)"
+                  >
+                    {{ opcao }}
+                  </button>
+                }
+              </div>
+            }
+          }
+          @if (mostrarCampo()) {
+            <form class="flex gap-2" (submit)="enviar($event)">
+              <input
+                #campo
+                class="min-w-0 flex-1 rounded-xl border border-white/20 bg-ink px-4 py-3 text-base focus:border-lime"
+                autocomplete="off"
+                maxlength="120"
+                [attr.inputmode]="pergunta().numero ? 'decimal' : 'text'"
+                [placeholder]="pergunta().placeholder"
+                [attr.aria-label]="pergunta().placeholder"
+                [value]="rascunho()"
+                (input)="digitar($event)"
+              />
+              <button type="submit" class="btn btn-lime">Enviar</button>
+            </form>
+          }
+          @if (erro()) {
+            <p class="mt-2 text-sm text-red-400" role="alert">{{ erro() }}</p>
+          }
+          <p class="mt-3 text-center text-xs text-mute">Pergunta {{ passo() + 1 }} de {{ total }}</p>
+        }
+        <p class="mt-2 text-center text-[0.6875rem] text-mute">
+          Suas respostas não são salvas pelo site. Elas só chegam ao Giovane se você enviar.
+        </p>
+      </div>
+    </div>
+  }
+</dialog>
