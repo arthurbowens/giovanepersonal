@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { CONTATO } from '../content';
+import { directLink } from '../instagram';
 import { Assistant } from './assistant';
 import { PERGUNTAS, indicar, validar } from './flow';
 
@@ -27,6 +29,13 @@ describe('Assistant', () => {
     expect(el.textContent).toContain('165 cm');
     expect(el.textContent).toContain('anotei tudo');
     expect(el.querySelector('a[href="#fit30"]')).toBeTruthy();
+  });
+
+  it('should build the Direct link from the username', () => {
+    expect(directLink()).toBe('');
+    CONTATO.instagram = '@usuario.teste';
+    expect(directLink()).toBe('https://ig.me/m/usuario.teste');
+    CONTATO.instagram = '';
   });
 
   it('should reject out of range numbers', () => {

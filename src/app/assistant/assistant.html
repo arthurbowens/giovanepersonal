@@ -45,13 +45,35 @@
       <div class="border-t border-white/10 p-4">
         @if (fim()) {
           <div class="flex flex-col gap-2">
-            @if (whatsappUrl()) {
-              <a [href]="whatsappUrl()" target="_blank" rel="noopener" class="btn btn-lime">
-                <app-icon name="chat" class="size-5" /> Enviar no WhatsApp
+            @if (directUrl) {
+              <a [href]="directUrl" target="_blank" rel="noopener" class="btn btn-lime" (click)="copiar()">
+                <app-icon name="send" class="size-5" /> Copiar e abrir o Direct
               </a>
+              <p class="text-center text-sm" role="status">
+                @switch (copia()) {
+                  @case ('copiada') {
+                    Respostas copiadas. Agora é só colar na conversa e enviar.
+                  }
+                  @case ('falhou') {
+                    Não deu para copiar sozinho. Copie o texto abaixo e cole no Direct.
+                  }
+                  @default {
+                    Suas respostas serão copiadas: cole na conversa e envie.
+                  }
+                }
+              </p>
+              @if (copia() === 'falhou') {
+                <textarea
+                  readonly
+                  rows="4"
+                  class="w-full rounded-xl border border-white/20 bg-ink p-3 text-xs"
+                  aria-label="Suas respostas"
+                  [value]="resumo()"
+                ></textarea>
+              }
             }
             @if (indicacao().programaId; as id) {
-              <a [href]="'#' + id" class="btn" [class]="whatsappUrl() ? 'btn-ghost' : 'btn-lime'" (click)="fechar()">
+              <a [href]="'#' + id" class="btn" [class]="directUrl ? 'btn-ghost' : 'btn-lime'" (click)="fechar()">
                 Ver o programa <app-icon name="arrow" class="size-5" />
               </a>
             }

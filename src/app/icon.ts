@@ -18,6 +18,7 @@ import {
   Plus,
   RefreshCw,
   Salad,
+  Send,
   Target,
   Users,
   X,
@@ -42,6 +43,7 @@ const ICONS: Record<string, string> = {
   plus: Plus,
   refresh: RefreshCw,
   salad: Salad,
+  send: Send,
   target: Target,
   users: Users,
 };

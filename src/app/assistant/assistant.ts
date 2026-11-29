@@ -1,6 +1,6 @@
 import { Component, ElementRef, afterRenderEffect, computed, signal, viewChild } from '@angular/core';
 import { Icon } from '../icon';
-import { whatsappLink } from '../whatsapp';
+import { directLink } from '../instagram';
 import { PERGUNTAS, Respostas, SAUDACAO, indicar, montarMensagem, validar } from './flow';
 
 interface Mensagem {
@@ -15,6 +15,8 @@ interface Mensagem {
 })
 export class Assistant {
   protected readonly total = PERGUNTAS.length;
+  protected readonly directUrl = directLink();
+  protected readonly copia = signal<'pendente' | 'copiada' | 'falhou'>('pendente');
 
   protected readonly aberto = signal(false);
   protected readonly passo = signal(0);
@@ -30,7 +32,7 @@ export class Assistant {
     () => !this.fim() && (!this.pergunta().opcoes || this.digitando()),
   );
   protected readonly indicacao = computed(() => indicar(this.respostas()));
-  protected readonly whatsappUrl = computed(() => whatsappLink(montarMensagem(this.respostas())));
+  protected readonly resumo = computed(() => montarMensagem(this.respostas()));
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly feed = viewChild<ElementRef<HTMLElement>>('feed');
@@ -65,7 +67,16 @@ export class Assistant {
     document.body.style.overflow = '';
   }
 
+  /** O Direct não aceita mensagem pronta no link: as respostas vão pela área de transferência. */
+  protected copiar(): void {
+    const falhou = () => this.copia.set('falhou');
+    // Alguns navegadores internos de aplicativos bloqueiam a cópia automática.
+    if (!navigator.clipboard) return falhou();
+    navigator.clipboard.writeText(this.resumo()).then(() => this.copia.set('copiada'), falhou);
+  }
+
   protected reiniciar(): void {
+    this.copia.set('pendente');
     this.passo.set(0);
     this.respostas.set({});
     this.rascunho.set('');

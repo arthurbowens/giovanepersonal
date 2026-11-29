@@ -1,12 +1,10 @@
 /**
  * Textos e links da landing page.
- * Preencha CONTATO e os checkoutUrl antes de publicar.
+ * Preencha CONTATO.instagram antes de publicar.
  */
 
 export const CONTATO = {
-  /** Somente números, com DDI e DDD. Ex.: '5535999999999'. Vazio = botões de WhatsApp ficam ocultos. */
-  whatsapp: '',
-  /** Link completo do perfil. Vazio = não aparece. */
+  /** Usuário do Instagram, sem @ e sem o endereço. Vazio = os CTAs só rolam a página. */
   instagram: '',
 };
 
@@ -23,8 +21,6 @@ export interface Programa {
   beneficios: { icone: string; titulo: string; texto: string }[];
   idealPara: string;
   cta: string;
-  /** Link de pagamento (Hotmart, Kiwify, Eduzz etc.). */
-  checkoutUrl: string;
 }
 
 export const PROGRAMAS: Programa[] = [
@@ -68,7 +64,6 @@ export const PROGRAMAS: Programa[] = [
     ],
     idealPara: 'mulheres com a agenda cheia que querem treinar em casa, na viagem ou onde der.',
     cta: 'Quero o Fit30',
-    checkoutUrl: '',
   },
   {
     id: 'voce-mais-magra',
@@ -105,7 +100,6 @@ export const PROGRAMAS: Programa[] = [
     ],
     idealPara: 'mulheres que podem ir à academia e querem emagrecer com direção.',
     cta: 'Quero o Você Mais Magra',
-    checkoutUrl: '',
   },
 ];
 
@@ -135,7 +129,7 @@ export const DORES = [
 export const PASSOS = [
   {
     titulo: 'Escolha seu programa',
-    texto: 'Em casa com o Fit30 ou na academia com o Você Mais Magra.',
+    texto: 'Fit30 ou Você Mais Magra: chame o Giovane no Direct e diga qual quer.',
   },
   {
     titulo: 'Siga o plano',
@@ -148,6 +142,11 @@ export const PASSOS = [
 ];
 
 export const DUVIDAS = [
+  {
+    pergunta: 'Como faço para entrar em um programa?',
+    resposta:
+      'É só tocar em um dos botões da página e chamar o Giovane no Direct do Instagram, dizendo qual programa você quer.',
+  },
   {
     pergunta: 'Qual programa é o certo para mim?',
     resposta:
