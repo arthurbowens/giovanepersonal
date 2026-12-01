@@ -5,7 +5,7 @@
 
 export const CONTATO = {
   /** Usuário do Instagram, sem @ e sem o endereço. Vazio = os CTAs só rolam a página. */
-  instagram: '',
+  instagram: 'giovanepersonalnutri',
 };
 
 export interface Programa {
